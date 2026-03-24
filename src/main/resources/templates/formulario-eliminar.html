@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmar Eliminación</title>
+</head>
+<body>
+<h1>Confirmar Eliminación</h1>
+<p>¿Estás seguro de que deseas eliminar la materia:
+  <strong th:text="${materia.nombre}">Materia</strong>?</p>
+
+<p>Esta acción no se puede deshacer.</p>
+
+<form th:action="@{/materias/eliminar/{id}(id=${materia.id})}" method="post">
+  <input type="submit" value="Sí, eliminar definitivamente">
+  <a th:href="@{/materias}">No, cancelar y volver</a>
+</form>
+</body>
+</html>
